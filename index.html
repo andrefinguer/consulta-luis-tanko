@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProspectaWealth — Luis Augusto Tanko</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B3A6B;--navy-2:#2E5FA3;--navy-light:#EEF2F8;--navy-mid:#F8FAFD;--bg:#F4F6F9;--white:#FFFFFF;--text:#1A2332;--text-mid:#4A5568;--text-dim:#8A9BB0;--border:#DDE5F0;--border-strong:#B8CADF;--success:#2E7D52;--success-bg:#E8F5ED;--danger:#C0392B;--danger-bg:#FFF0EE;--gold:#C9A96E;--gold-bg:#FFF8EE;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+.header{background:var(--navy);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;}
+.header-logo{color:white;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;letter-spacing:.04em;}
+.header-logo span{font-weight:300;color:rgba(255,255,255,.7);}
+.header-tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:11px;padding:3px 12px;border-radius:20px;}
+.container{max-width:1100px;margin:28px auto;padding:0 20px;}
+.banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);border-radius:16px;padding:28px 32px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 4px 20px rgba(27,58,107,.2);}
+.banner-left{display:flex;align-items:center;gap:20px;}
+.banner-av{width:60px;height:60px;background:rgba(255,255,255,.15);border-radius:50%;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:white;flex-shrink:0;}
+.banner-name{color:white;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;}
+.banner-sub{color:rgba(255,255,255,.65);font-size:13px;margin-top:4px;}
+.banner-desc{color:rgba(255,255,255,.8);font-size:12px;margin-top:6px;max-width:480px;line-height:1.5;}
+.banner-stats{display:flex;gap:28px;flex-shrink:0;}
+.gstat{text-align:center;}
+.gstat-val{color:white;font-family:'DM Mono',monospace;font-size:20px;font-weight:600;}
+.gstat-lbl{color:rgba(255,255,255,.55);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
+.banner-badge{background:rgba(201,169,110,.25);border:1px solid rgba(201,169,110,.5);color:#F0D090;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;align-self:flex-start;}
+.tabs-wrap{background:white;border-radius:12px;padding:5px;display:flex;gap:3px;margin-bottom:20px;box-shadow:0 1px 3px rgba(27,58,107,.06);overflow-x:auto;}
+.tab{flex:1;padding:9px 12px;text-align:center;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text-dim);transition:all .2s;border:none;background:none;white-space:nowrap;min-width:80px;}
+.tab.active{background:var(--navy);color:white;}
+.tab:hover:not(.active){background:var(--navy-light);color:var(--navy);}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:white;border-radius:14px;box-shadow:0 1px 4px rgba(27,58,107,.07);border:1px solid var(--border);overflow:hidden;margin-bottom:18px;}
+.card-hdr{background:var(--navy-mid);padding:13px 18px;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--navy);display:flex;align-items:center;justify-content:space-between;}
+.card-body{padding:18px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.data-item{background:var(--navy-mid);border:1px solid var(--border);border-radius:8px;padding:11px 13px;}
+.data-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4A70A0;margin-bottom:3px;font-weight:600;}
+.data-val{font-size:13px;color:var(--text);font-weight:600;}
+.data-sub{font-size:11px;color:var(--text-dim);margin-top:2px;}
+.irow{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid #F4F6F9;font-size:13px;}
+.irow:last-child{border-bottom:none;}
+.irow-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ic-blue{background:#EEF2F8;}.ic-green{background:var(--success-bg);}
+.irow-col{flex:1;}
+.irow-lbl{color:var(--text-dim);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1px;}
+.irow-val{color:var(--text);font-weight:600;}
+.irow-val.email{color:var(--navy-2);word-break:break-all;}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.b-ativo{background:var(--success-bg);color:var(--success);}
+.b-baixada{background:#F5F5F5;color:#888;}
+.b-navy{background:var(--navy-light);color:var(--navy);}
+.b-gold{background:var(--gold-bg);color:#7A5A2A;}
+.tel-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--navy-mid);border:1px solid var(--border);border-radius:9px;margin-bottom:7px;}
+.tel-left{display:flex;align-items:center;gap:9px;}
+.tel-num{font-size:14px;font-weight:700;color:var(--text);}
+.tel-info{font-size:10px;color:var(--text-dim);margin-top:1px;}
+.tel-badges{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.wa-badge{background:#25D366;color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.email-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--navy-mid);border:1px solid var(--border);border-radius:9px;margin-bottom:7px;gap:8px;}
+.email-corp{background:#EEF2F8;border-color:var(--border-strong);}
+.email-addr{font-size:13px;color:var(--navy-2);font-weight:500;word-break:break-all;}
+.email-corp .email-addr{color:var(--navy);font-weight:700;}
+.copy-btn{background:var(--navy-light);border:none;color:var(--navy);padding:4px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.copy-btn:hover{background:var(--navy);color:white;}
+.emp-item{background:var(--navy-mid);border:1px solid var(--border);border-radius:9px;padding:12px 14px;margin-bottom:8px;border-left:3px solid var(--navy-2);transition:all .2s;}
+.emp-item:hover{border-left-color:var(--navy);background:var(--navy-light);}
+.emp-item.highlight{border-left-color:var(--navy);background:#EDF1FA;}
+.emp-item.baixada{border-left-color:#bbb;opacity:.6;}
+.emp-r1{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;gap:8px;}
+.emp-nm{font-size:13px;font-weight:700;color:var(--navy);}
+.emp-cap{font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;}
+.emp-r2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.emp-cnpj{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.emp-setor{font-size:11px;color:var(--text-mid);}
+.emp-r3{margin-top:7px;font-size:12px;color:var(--text-mid);line-height:1.5;border-top:1px solid var(--border);padding-top:6px;}
+.emp-socios{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.emp-socio-tag{background:var(--navy-light);border:1px solid var(--border);color:var(--navy);padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500;}
+.patrim-total{background:linear-gradient(135deg,var(--success),#27AE60);border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-top:14px;}
+.pt-label{color:rgba(255,255,255,.75);font-size:11px;text-transform:uppercase;letter-spacing:.1em;}
+.pt-value{color:white;font-family:'DM Mono',monospace;font-size:20px;font-weight:700;}
+.rede-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.rede-card{background:white;border:1px solid var(--border);border-radius:10px;padding:14px;transition:all .2s;}
+.rede-card:hover{border-color:var(--navy);box-shadow:0 2px 10px rgba(27,58,107,.1);}
+.rede-av{width:38px;height:38px;background:var(--navy-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;border:1px solid var(--border-strong);}
+.rede-nm{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.rede-role{font-size:11px;color:var(--text-dim);margin-bottom:6px;}
+.rede-empresas{font-size:11px;color:var(--navy-2);}
+.serv-bloco{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.serv-hdr{background:var(--navy-mid);padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.serv-titulo{font-size:13px;font-weight:700;color:var(--navy);}
+.serv-score{padding:3px 10px;border-radius:20px;background:var(--navy-light);color:var(--navy);font-size:11px;font-weight:700;}
+.serv-body{padding:14px 16px;}
+.canal-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F4F6F9;align-items:flex-start;}
+.canal-item:last-child{border-bottom:none;}
+.canal-ico{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.canal-nm{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:2px;}
+.canal-copy{font-size:12px;color:var(--text-mid);font-style:italic;line-height:1.4;}
+.canal-fmt{font-size:11px;color:var(--text-dim);margin-top:3px;}
+.seq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--navy-mid);border-radius:9px;padding:12px;margin-top:12px;}
+.seq-step{background:white;border:1px solid var(--border);border-radius:8px;padding:9px;text-align:center;}
+.seq-day{font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:3px;}
+.seq-icon{font-size:16px;margin-bottom:3px;}
+.seq-lbl{font-size:10px;color:var(--text-dim);line-height:1.3;}
+.regra-box{background:var(--danger-bg);border:1px solid rgba(192,57,43,.2);border-radius:9px;padding:11px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--danger);margin-bottom:16px;}
+.analise-card{background:linear-gradient(135deg,var(--navy),var(--navy-2));border-radius:14px;padding:22px 28px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap;}
+.analise-lbl{color:rgba(255,255,255,.55);font-size:10px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:7px;}
+.analise-txt{color:white;font-size:13px;line-height:1.65;max-width:640px;}
+.analise-acoes{display:flex;flex-direction:column;gap:8px;flex-shrink:0;}
+.btn{padding:9px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-navy{background:var(--navy);color:white;}.btn-navy:hover{background:var(--navy-2);}
+.btn-outline{background:transparent;border:1px solid var(--border-strong);color:var(--navy);}.btn-outline:hover{background:var(--navy-light);}
+.btn-ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:white;}.btn-ghost:hover{background:rgba(255,255,255,.2);}
+.btn-gmail{background:#EA4335;color:white;}.btn-gmail:hover{opacity:.9;}
+.acoes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.sec-div{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);font-weight:700;margin:14px 0 10px;display:flex;align-items:center;gap:8px;}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--border);}
+.insight-box{background:var(--navy-mid);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-top:14px;}
+.insight-lbl{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.insight-txt{font-size:13px;color:var(--text-mid);line-height:1.65;}
+.pipeline-btn{position:fixed;bottom:24px;right:24px;background:var(--navy);color:white;border:none;border-radius:50px;padding:12px 22px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(27,58,107,.35);display:flex;align-items:center;gap:6px;z-index:100;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.pipeline-btn:hover{background:var(--navy-2);transform:translateY(-2px);}
+.modal-overlay{position:fixed;inset:0;background:rgba(27,58,107,.35);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border:1px solid var(--border);border-radius:14px;width:540px;max-width:95vw;box-shadow:0 20px 60px rgba(27,58,107,.15);}
+.modal-hdr{background:linear-gradient(135deg,var(--navy),var(--navy-2));padding:20px 26px;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:space-between;}
+.modal-title{color:white;font-size:16px;font-weight:700;}
+.modal-close-btn{background:rgba(255,255,255,.15);border:none;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.modal-body{padding:22px 26px;}
+.form-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#4A70A0;margin-bottom:6px;display:block;}
+.form-input{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--navy-mid);outline:none;font-family:'DM Sans',sans-serif;margin-bottom:12px;}
+.form-input:focus{border-color:var(--navy);}
+.form-textarea{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--navy-mid);outline:none;font-family:'DM Sans',sans-serif;margin-bottom:12px;min-height:120px;resize:vertical;}
+.form-textarea:focus{border-color:var(--navy);}
+.modal-footer{display:flex;gap:8px;}
+@media(max-width:768px){
+  .container{padding:0 12px;margin:16px auto;}
+  .banner{padding:18px;flex-direction:column;align-items:flex-start;}
+  .banner-stats{display:grid;grid-template-columns:repeat(2,1fr);width:100%;gap:8px;}
+  .grid-2{grid-template-columns:1fr;}
+  .rede-grid{grid-template-columns:1fr 1fr;}
+  .seq-grid{grid-template-columns:repeat(2,1fr);}
+  .tabs-wrap{flex-wrap:nowrap;}
+  .analise-card{flex-direction:column;padding:18px;}
+  .analise-acoes{width:100%;flex-direction:row;flex-wrap:wrap;}
+  .acoes .btn{flex:1;justify-content:center;}
+  .pipeline-btn{bottom:16px;right:16px;padding:10px 16px;font-size:12px;}
+  .modal-footer{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">Prospecta<span>Wealth</span></div>
+  <div class="header-tag">Inteligência Patrimonial</div>
+</div>
+
+<div class="container">
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-left">
+      <div class="banner-av">LT</div>
+      <div>
+        <div class="banner-name">Luis Augusto Tanko</div>
+        <div class="banner-sub">Administrador · 51 anos · Blumenau, SC · Família Tanko</div>
+        <div class="banner-desc">Família empresarial de Blumenau com 30+ anos de história. 3 segmentos ativos: têxtil (Elastan, desde 1994), imobiliário (Tanko Adm. Bens) e agroflorestal (Reflorestar). Estrutura com mãe + 3 filhos + cônjuge como sócios.</div>
+      </div>
+    </div>
+    <div class="banner-stats">
+      <div class="gstat"><div class="gstat-val">R$ 1,88Mi</div><div class="gstat-lbl">Capital Societário</div></div>
+      <div class="gstat"><div class="gstat-val">5</div><div class="gstat-lbl">CNPJs históricos</div></div>
+      <div class="gstat"><div class="gstat-val">3</div><div class="gstat-lbl">Segmentos</div></div>
+    </div>
+    <div class="banner-badge">🎯 ICP1 · Empresário Patrimonial · Score 84</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrap">
+    <button class="tab active" data-tab="dados">👤 Dados Pessoais</button>
+    <button class="tab" data-tab="empresas">🏢 Empresas</button>
+    <button class="tab" data-tab="rede">🕸️ Rede Societária</button>
+    <button class="tab" data-tab="campanha">🎯 Campanha</button>
+  </div>
+
+  <!-- DADOS PESSOAIS -->
+  <div id="tab-dados" class="tab-content active">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr">👤 Dados Pessoais</div>
+        <div class="card-body">
+          <div class="irow"><div class="irow-icon ic-blue">🎂</div><div class="irow-col"><div class="irow-lbl">Nascimento</div><div class="irow-val">01/09/1974 · 51 anos</div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">💼</div><div class="irow-col"><div class="irow-lbl">Ocupação</div><div class="irow-val">Administrador · Sócio-Adm. Elastan e Tanko</div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">📍</div><div class="irow-col"><div class="irow-lbl">Residencial · Blumenau, SC</div><div class="irow-val">Av. Brasil, 185 Ap 201 · Ponta Aguda</div><div style="font-size:11px;color:var(--text-dim)">CEP 89050-000 · Bairro nobre de Blumenau</div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">🏢</div><div class="irow-col"><div class="irow-lbl">Comercial · mesmo edifício</div><div class="irow-val">Av. Brasil, 185 Ap 1301 · Ponta Aguda</div><div style="font-size:11px;color:var(--text-dim)">13º andar no mesmo prédio — escritório próprio</div></div></div>
+          <div class="irow"><div class="irow-icon ic-green">✅</div><div class="irow-col"><div class="irow-lbl">Situação CPF</div><div class="irow-val"><span class="badge b-ativo">● Regular</span></div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">👩</div><div class="irow-col"><div class="irow-lbl">Mãe</div><div class="irow-val">Dolores Schmitz Tanko</div><div style="font-size:11px;color:var(--text-dim)">Sócia-Administradora em todas as empresas da família</div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">👨‍👦</div><div class="irow-col"><div class="irow-lbl">Irmãos</div><div class="irow-val">José Ricardo Tanko · Rodrigo Otavio Tanko</div><div style="font-size:11px;color:var(--text-dim)">Ambos sócios nas mesmas empresas</div></div></div>
+          <div class="irow"><div class="irow-icon ic-blue">💑</div><div class="irow-col"><div class="irow-lbl">Cônjuge / Sócia</div><div class="irow-val">Fernanda Pratis dos Santos Tanko</div><div style="font-size:11px;color:var(--text-dim)">Administradora na Tanko Adm. Bens e sócia na Reflorestar</div></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-hdr">📱 Telefones</div>
+          <div class="card-body">
+            <div class="tel-item">
+              <div class="tel-left"><div class="irow-icon ic-blue">📱</div><div><div class="tel-num">(47) 99279-1608</div><div class="tel-info">PLUS · Alta · Último contato há 4 meses · WhatsApp</div></div></div>
+              <div class="tel-badges"><span class="wa-badge">✅ WA</span><span class="badge b-gold">PLUS</span></div>
+            </div>
+            <div class="tel-item">
+              <div class="tel-left"><div class="irow-icon ic-blue">📱</div><div><div class="tel-num">(47) 99977-4586</div><div class="tel-info">Normal · WhatsApp confirmado</div></div></div>
+              <div class="tel-badges"><span class="wa-badge">✅ WA</span></div>
+            </div>
+            <div class="tel-item">
+              <div class="tel-left"><div class="irow-icon ic-blue">☎️</div><div><div class="tel-num">(47) 3035-6227</div><div class="tel-info">Fixo · Normal</div></div></div>
+              <div class="tel-badges"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">✉️ E-mails</div>
+          <div class="card-body">
+            <div class="email-item email-corp">
+              <div><div style="font-size:10px;color:#4A70A0;font-weight:700;margin-bottom:2px;">CORPORATIVO · PRINCIPAL</div><div class="email-addr">luis&#64;elastan&#46;com&#46;br</div></div>
+              <button class="copy-btn" data-copy="luis@elastan.com.br">📋 Copiar</button>
+            </div>
+            <div class="email-item">
+              <div><div style="font-size:10px;color:#4A70A0;font-weight:700;margin-bottom:2px;">FINANCEIRO ELASTAN</div><div class="email-addr">finaceiro&#64;elastan&#46;com&#46;br</div></div>
+              <button class="copy-btn" data-copy="finaceiro@elastan.com.br">📋 Copiar</button>
+            </div>
+            <div style="font-size:12px;color:var(--text-dim);margin-top:8px;padding:8px;background:var(--navy-mid);border-radius:6px;">
+              ℹ️ E-mail <strong>finaceiro@elastan.com.br</strong> (com erro de grafia) sugere que Luis acumula função financeira na Elastan além da administração.
+            </div>
+          </div>
+        </div>
+
+        <div class="acoes">
+          <button class="btn btn-gmail" data-action="gmail" data-name="Luis Tanko" data-email="luis@elastan.com.br" data-assunto="Gestão patrimonial da família Tanko" data-corpo="Luis, a família Tanko construiu uma história sólida em Blumenau — têxtil, imobiliário e agroflorestal ao longo de mais de 30 anos. Com essa diversidade de negócios, uma pergunta direta: existe alguém olhando para o patrimônio da família como um todo? Não empresa por empresa, mas a visão consolidada. André Finguer, Executive Partner.">📧 Gmail</button>
+          <button class="btn btn-navy" data-action="pipeline">➕ Pipeline</button>
+          <button class="btn btn-outline" onclick="window.print()">📄 PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPRESAS -->
+  <div id="tab-empresas" class="tab-content">
+    <div class="card">
+      <div class="card-hdr">🏢 Portfólio Societário — 5 CNPJs <span style="font-size:11px;color:var(--text-dim);text-transform:none;font-weight:400;">3 ativos · 2 baixados</span></div>
+      <div class="card-body">
+
+        <div class="sec-div">Têxtil — Core business da família</div>
+
+        <div class="emp-item highlight">
+          <div class="emp-r1"><div class="emp-nm">⭐ Elastan Indústria e Comércio LTDA</div><div class="emp-cap">R$ 151K</div></div>
+          <div class="emp-r2"><div class="emp-cnpj">00.249.452/0001-01</div><div class="emp-setor">Fabricação têxtil · Elásticos · Blumenau, SC</div><span class="badge b-ativo">● Ativa</span><span class="badge b-navy">Desde 1994 · 30+ anos</span></div>
+          <div class="emp-r3">Empresa operacional principal da família. Fabricação de produtos têxteis — elásticos e similares. Sede em R. Dr. Pedro Zimmermann, 12020, Itoupava Central, Blumenau, SC. Luis é Sócio-Administrador ao lado dos irmãos e da mãe. Presença no LinkedIn como "Elastan Elásticos". Tel: (47) 3337-xxxx.</div>
+          <div class="emp-socios">
+            <span class="emp-socio-tag">Luis Augusto Tanko · Sócio-Adm. · 24,8%</span>
+            <span class="emp-socio-tag">Dolores S. Tanko · Sócio-Adm.</span>
+            <span class="emp-socio-tag">José Ricardo Tanko · Sócio-Adm.</span>
+            <span class="emp-socio-tag">Rodrigo Otavio Tanko · Sócio-Adm.</span>
+          </div>
+        </div>
+
+        <div class="sec-div">Imobiliário</div>
+
+        <div class="emp-item highlight">
+          <div class="emp-r1"><div class="emp-nm">⭐ Tanko Administradora de Bens LTDA</div><div class="emp-cap">R$ 30K</div></div>
+          <div class="emp-r2"><div class="emp-cnpj">18.803.807/0001-28</div><div class="emp-setor">Compra e venda de imóveis próprios · Blumenau</div><span class="badge b-ativo">● Ativa</span><span class="badge b-navy">Desde 2013</span></div>
+          <div class="emp-r3">Administradora de bens imobiliários da família. Sede em R. Walter Thomsen, 131, Ap 2402, Victor Konder, Blumenau. Luis e Fernanda (cônjuge) são Sócio-Administradores em conjunto — estrutura típica de holding imobiliária conjugal para administração de patrimônio familiar.</div>
+          <div class="emp-socios">
+            <span class="emp-socio-tag">Luis Augusto Tanko · Adm. · 50%</span>
+            <span class="emp-socio-tag">Fernanda P. S. Tanko · Adm. · 50%</span>
+          </div>
+        </div>
+
+        <div class="sec-div">Agroflorestal</div>
+
+        <div class="emp-item">
+          <div class="emp-r1"><div class="emp-nm">Reflorestar Agroflorestal LTDA</div><div class="emp-cap">R$ 1,7 Mi</div></div>
+          <div class="emp-r2"><div class="emp-cnpj">11.597.818/0001-50</div><div class="emp-setor">Cultivo de espécies madeireiras · Blumenau</div><span class="badge b-ativo">● Ativa</span><span class="badge b-navy">Desde 2010</span></div>
+          <div class="emp-r3">Maior capital societário do grupo (R$ 1,7 Mi). Sede em R. Eng. Paul Werner, 599, Itoupava Seca, Blumenau. Empresa com múltiplos sócios além da família Tanko — inclui Alberto Mittelmann, Charles Mittelmann, Ricardo Gustavo Gropp e Joerberth Petkov (Adm.). Voltada ao cultivo de espécies madeireiras não convencionais.</div>
+          <div class="emp-socios">
+            <span class="emp-socio-tag">Luis Augusto Tanko · 2,6%</span>
+            <span class="emp-socio-tag">Dolores S. Tanko</span>
+            <span class="emp-socio-tag">Fernanda P. S. Tanko</span>
+            <span class="emp-socio-tag">José Ricardo Tanko</span>
+            <span class="emp-socio-tag">Rodrigo Otavio Tanko</span>
+            <span class="emp-socio-tag">Alberto J. Mittelmann</span>
+            <span class="emp-socio-tag">Charles Mittelmann</span>
+            <span class="emp-socio-tag">Ricardo G. Gropp</span>
+          </div>
+        </div>
+
+        <div class="sec-div">Histórico — Baixadas</div>
+
+        <div class="emp-item baixada">
+          <div class="emp-r1"><div class="emp-nm">Tanko Representações Comerciais LTDA</div><div class="emp-cap">R$ 0</div></div>
+          <div class="emp-r2"><div class="emp-cnpj">81.331.829/0001-79</div><div class="emp-setor">Representação comercial · Luis 5%</div><span class="badge b-baixada">● Baixada</span><span style="font-size:11px;color:#888">Fundada 1989 — empresa pioneira da família</span></div>
+          <div class="emp-r3">Primeira empresa da família Tanko — fundada em 1989, antes da Elastan. Luis participou com 5%. Origem provável do negócio têxtil que originou a Elastan em 1994.</div>
+        </div>
+
+        <div class="emp-item baixada">
+          <div class="emp-r1"><div class="emp-nm">G10 Construtora e Incorporadora LTDA</div><div class="emp-cap">R$ 100K</div></div>
+          <div class="emp-r2"><div class="emp-cnpj">11.066.508/0001-09</div><div class="emp-setor">Construção civil · Luis 10%</div><span class="badge b-baixada">● Baixada</span><span style="font-size:11px;color:#888">Fundada 2009</span></div>
+          <div class="emp-r3">Participação de 10% em construtora — indica investimento imobiliário diversificado além da Tanko Adm. Bens.</div>
+        </div>
+
+        <div class="patrim-total">
+          <div class="pt-label">Capital Societário Total Mapeado (empresas ativas)</div>
+          <div class="pt-value">R$ 1,88 Mi</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- REDE SOCIETÁRIA -->
+  <div id="tab-rede" class="tab-content">
+    <div class="card">
+      <div class="card-hdr">🕸️ Rede Societária — Família Tanko</div>
+      <div class="card-body">
+        <div style="font-size:13px;color:var(--text-mid);margin-bottom:16px;line-height:1.6;">Estrutura familiar com 4 membros da família Tanko + cônjuge de Luis + 3 sócios externos na Reflorestar. A mãe, Dolores, aparece em todas as empresas — patriarca da estrutura.</div>
+
+        <div class="sec-div">Família Tanko — Núcleo societário</div>
+        <div class="rede-grid">
+          <div class="rede-card">
+            <div class="rede-av" style="background:#FFF8EE;color:#7A5A2A;border-color:#E8C98A;">DS</div>
+            <div class="rede-nm">Dolores Schmitz Tanko</div>
+            <div class="rede-role">Mãe · Matriarca · Sócia-Adm. em todas</div>
+            <div class="rede-empresas">Elastan · Reflorestar · Tanko Repr.</div>
+            <div style="margin-top:6px;"><span class="badge b-gold">Patriarca</span></div>
+          </div>
+          <div class="rede-card" style="border-color:var(--navy);">
+            <div class="rede-av" style="background:var(--navy);color:white;">LA</div>
+            <div class="rede-nm">Luis Augusto Tanko</div>
+            <div class="rede-role">Filho · 51 anos · Adm. Elastan + Tanko Bens</div>
+            <div class="rede-empresas">Elastan 24,8% · Tanko Adm. 50% · Reflorestar 2,6%</div>
+            <div style="margin-top:6px;"><span class="badge b-navy">Contato principal</span></div>
+          </div>
+          <div class="rede-card">
+            <div class="rede-av">JR</div>
+            <div class="rede-nm">José Ricardo Tanko</div>
+            <div class="rede-role">Irmão · Sócio-Adm. Elastan</div>
+            <div class="rede-empresas">Elastan · Reflorestar · Tanko Repr.</div>
+          </div>
+          <div class="rede-card">
+            <div class="rede-av">RO</div>
+            <div class="rede-nm">Rodrigo Otavio Tanko</div>
+            <div class="rede-role">Irmão · Sócio-Adm. Elastan</div>
+            <div class="rede-empresas">Elastan · Reflorestar · Tanko Repr.</div>
+          </div>
+          <div class="rede-card" style="border-color:var(--success);">
+            <div class="rede-av" style="background:var(--success-bg);color:var(--success);">FP</div>
+            <div class="rede-nm">Fernanda Pratis dos Santos Tanko</div>
+            <div class="rede-role">Cônjuge de Luis · Adm. Tanko Bens</div>
+            <div class="rede-empresas">Tanko Adm. Bens 50% · Reflorestar</div>
+            <div style="margin-top:6px;"><span class="badge b-navy">Sócia imobiliária</span></div>
+          </div>
+        </div>
+
+        <div class="sec-div" style="margin-top:20px;">Sócios externos — Reflorestar Agroflorestal</div>
+        <div class="rede-grid">
+          <div class="rede-card">
+            <div class="rede-av">AM</div>
+            <div class="rede-nm">Alberto João Mittelmann</div>
+            <div class="rede-role">Sócio externo · Reflorestar</div>
+            <div class="rede-empresas">Reflorestar Agroflorestal</div>
+          </div>
+          <div class="rede-card">
+            <div class="rede-av">CM</div>
+            <div class="rede-nm">Charles Mittelmann</div>
+            <div class="rede-role">Sócio externo · Reflorestar</div>
+            <div class="rede-empresas">Reflorestar Agroflorestal</div>
+          </div>
+          <div class="rede-card">
+            <div class="rede-av">RG</div>
+            <div class="rede-nm">Ricardo Gustavo Gropp</div>
+            <div class="rede-role">Sócio externo · Reflorestar</div>
+            <div class="rede-empresas">Reflorestar Agroflorestal</div>
+          </div>
+          <div class="rede-card">
+            <div class="rede-av">JP</div>
+            <div class="rede-nm">Joerberth Petkov</div>
+            <div class="rede-role">Administrador · Reflorestar</div>
+            <div class="rede-empresas">Reflorestar Agroflorestal</div>
+          </div>
+        </div>
+
+        <div class="insight-box" style="margin-top:16px;">
+          <div class="insight-lbl">💡 Insight Estratégico</div>
+          <div class="insight-txt">A família Tanko opera há mais de 30 anos com mãe + 3 filhos na mesma estrutura societária. Luis tem dupla função: Sócio-Adm. na Elastan (operação têxtil) e co-administrador com a esposa na holding imobiliária. Isso indica que ele é o <strong>ponto de convergência entre o negócio operacional e o patrimônio pessoal</strong> — exatamente o perfil que mais se beneficia de uma gestão patrimonial centralizada. A Reflorestar com capital de R$ 1,7 Mi mas participação baixa (2,6%) sugere investimento passivo em ativos florestais — típico de diversificação patrimonial de longo prazo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPANHA -->
+  <div id="tab-campanha" class="tab-content">
+    <div class="regra-box">🚫 <strong>Regra permanente:</strong> WhatsApp nunca deve ser utilizado como canal de primeiro contato.</div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="data-item" style="border-left:3px solid var(--navy);"><div class="data-lbl">🎯 Match de Perfil</div><div class="data-val">ICP 1 — Empresário Patrimonial</div><div class="data-sub">Score 84 · Família multissegmento · 30+ anos · Blumenau</div></div>
+      <div class="data-item" style="border-left:3px solid var(--success);"><div class="data-lbl">👤 Contato primário</div><div class="data-val">Luis Augusto Tanko</div><div class="data-sub">luis@elastan.com.br · Adm. têxtil + imobiliário</div></div>
+    </div>
+
+    <div class="serv-bloco">
+      <div class="serv-hdr"><div class="serv-titulo">🏛️ Gestão Patrimonial Consolidada — Família Tanko</div><span class="serv-score">Score 88</span></div>
+      <div class="serv-body">
+        <div style="font-size:13px;color:var(--text-mid);margin-bottom:12px;line-height:1.6;">3 segmentos ativos, 5 membros da família na estrutura societária, 30+ anos de história. Capital distribuído entre têxtil, imobiliário e florestal. Gatilho principal: quem tem a visão consolidada de tudo?</div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#FEE8E7;">📧</div>
+          <div>
+            <div class="canal-nm">Cold E-mail · Luis · Ângulo de visão consolidada</div>
+            <div class="canal-copy">"Luis, a família Tanko construiu algo sólido em Blumenau — têxtil, imobiliário e florestal ao longo de mais de 30 anos. Com toda essa diversidade, quem tem a visão consolidada do patrimônio da família? Não empresa por empresa, mas o todo."</div>
+            <div class="canal-fmt">luis@elastan.com.br · Tom direto · Sem pitch de produto</div>
+          </div>
+        </div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#E8F0FE;">💼</div>
+          <div>
+            <div class="canal-nm">LinkedIn ABM · Matched Audience</div>
+            <div class="canal-copy">"Empresas familiares com 30 anos de história precisam de uma gestão patrimonial à altura da trajetória construída."</div>
+            <div class="canal-fmt">Público por e-mail · Objetivo: reconhecimento</div>
+          </div>
+        </div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#F5E8FF;">📱</div>
+          <div>
+            <div class="canal-nm">Meta Ads · Instagram + Facebook</div>
+            <div class="canal-copy">"Você passou 30 anos construindo. Existe alguém que vê tudo isso junto — e cuida como um todo?"</div>
+            <div class="canal-fmt">Custom Audience por telefone/e-mail · Blumenau, SC</div>
+          </div>
+        </div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#E8F0FE;">🔍</div>
+          <div>
+            <div class="canal-nm">Google Ads · Remarketing</div>
+            <div class="canal-copy">Keywords: "gestão patrimonial Blumenau", "family office SC", "planejamento sucessório empresa familiar", "holding patrimonial têxtil"</div>
+            <div class="canal-fmt">Customer Match · Display em sites financeiros e empresariais</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="serv-bloco">
+      <div class="serv-hdr"><div class="serv-titulo">🏗️ Gestão Imobiliária · Tanko Administradora</div><span class="serv-score">Score 80</span></div>
+      <div class="serv-body">
+        <div style="font-size:13px;color:var(--text-mid);margin-bottom:12px;line-height:1.6;">Luis e Fernanda administram imóveis via holding própria. Dois apartamentos no mesmo edifício na Av. Brasil (residência + escritório) indicam imóveis de alto padrão. Ângulo: consolidação e gestão profissional do portfólio imobiliário familiar.</div>
+        <div class="canal-item">
+          <div class="canal-ico" style="background:#FEE8E7;">📧</div>
+          <div>
+            <div class="canal-nm">E-mail 2 — Ângulo imobiliário</div>
+            <div class="canal-copy">"Luis, notei que vocês têm uma administradora de bens ativa. Como está sendo a gestão do portfólio imobiliário da família? Há oportunidades de estruturação que podem melhorar a eficiência tributária e patrimonial."</div>
+            <div class="canal-fmt">Sequência após E-mail 1 · Tom técnico</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">📅 Sequência de Ativação</div>
+      <div class="card-body">
+        <div class="seq-grid">
+          <div class="seq-step"><div class="seq-day" style="color:#EA4335;">Dia 1</div><div class="seq-icon">📧</div><div class="seq-lbl">E-mail 1 — visão consolidada</div></div>
+          <div class="seq-step"><div class="seq-day" style="color:#0077B5;">Dia 3</div><div class="seq-icon">💼</div><div class="seq-lbl">LinkedIn ABM ativo</div></div>
+          <div class="seq-step"><div class="seq-day" style="color:#EA4335;">Dia 7</div><div class="seq-icon">📧</div><div class="seq-lbl">E-mail 2 — ângulo imobiliário</div></div>
+          <div class="seq-step"><div class="seq-day" style="color:#833AB4;">Dia 9</div><div class="seq-icon">📱</div><div class="seq-lbl">Meta Ads ativo</div></div>
+          <div class="seq-step"><div class="seq-day" style="color:#EA4335;">Dia 14</div><div class="seq-icon">📧</div><div class="seq-lbl">E-mail 3 — prova social</div></div>
+          <div class="seq-step"><div class="seq-day" style="color:#4285F4;">Dia 16</div><div class="seq-icon">🔍</div><div class="seq-lbl">Google Remarketing</div></div>
+          <div class="seq-step"><div class="seq-day" style="color:#EA4335;">Dia 21</div><div class="seq-icon">📧</div><div class="seq-lbl">E-mail 4 — conteúdo + CTA</div></div>
+          <div class="seq-step"><div class="seq-day" style="color:#2E7D52;">Dia 28</div><div class="seq-icon">📊</div><div class="seq-lbl">Avaliar e decidir</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANÁLISE FINAL -->
+  <div class="analise-card">
+    <div>
+      <div class="analise-lbl">Análise ProspectaWealth — Recomendação</div>
+      <div class="analise-txt">
+        A <strong>família Tanko</strong> é um caso clássico de empresa familiar multissegmento em Blumenau — 30+ anos de história, mãe + 3 filhos + cônjuge na estrutura, 3 segmentos ativos. Luis (51a) acumula a gestão da operação têxtil (Elastan) e da holding imobiliária com a esposa Fernanda. A Reflorestar com R$ 1,7 Mi de capital indica diversificação patrimonial em ativos florestais de longo prazo. <strong>Score 84</strong> — perfil bem qualificado com dor clara de falta de visão consolidada entre os segmentos. Abordagem recomendada: e-mail direto pelo ângulo da visão integrada da família.
+      </div>
+    </div>
+    <div class="analise-acoes">
+      <button class="btn btn-ghost" data-action="gmail" data-name="Luis Tanko" data-email="luis@elastan.com.br" data-assunto="Gestão patrimonial da família Tanko" data-corpo="Luis, a família Tanko construiu uma história sólida em Blumenau — têxtil, imobiliário e agroflorestal ao longo de mais de 30 anos. Com toda essa diversidade de negócios e pessoas na estrutura, uma pergunta direta: existe alguém olhando para o patrimônio da família como um todo? André Finguer, Executive Partner.">📧 Enviar E-mail</button>
+      <button class="btn btn-ghost" data-action="pipeline">➕ Adicionar ao Pipeline</button>
+    </div>
+  </div>
+
+</div>
+
+<button class="pipeline-btn" id="pipeline-btn">📋 Pipeline (0)</button>
+
+<div class="modal-overlay" id="modal-gmail">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="gmail-modal-title">📧 Enviar E-mail</div>
+      <button class="modal-close-btn" data-close="modal-gmail">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="form-lbl">Para</label>
+      <input class="form-input" id="gmail-para">
+      <label class="form-lbl">Assunto</label>
+      <input class="form-input" id="gmail-assunto">
+      <label class="form-lbl">Mensagem</label>
+      <textarea class="form-textarea" id="gmail-corpo"></textarea>
+      <div class="modal-footer">
+        <button class="btn btn-gmail" id="btn-abrir-gmail">📧 Abrir no Gmail</button>
+        <button class="btn btn-outline" id="btn-copy-tpl">📋 Copiar</button>
+        <button class="btn btn-outline" data-close="modal-gmail">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-tab]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+      this.classList.add('active');
+      var target = document.getElementById('tab-' + this.getAttribute('data-tab'));
+      if (target) { target.classList.add('active'); }
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var txt = this.getAttribute('data-copy');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() { alert('Copiado!'); });
+      } else { prompt('Copie:', txt); }
+    });
+  });
+  var pc = 0;
+  document.querySelectorAll('[data-action="pipeline"]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      pc++;
+      var pb = document.getElementById('pipeline-btn');
+      if (pb) pb.innerHTML = '&#128203; Pipeline (' + pc + ')';
+      alert('Luis Tanko adicionado ao Pipeline!');
+    });
+  });
+  document.querySelectorAll('[data-action="gmail"]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var name = this.getAttribute('data-name') || '';
+      var email = this.getAttribute('data-email') || '';
+      var assunto = this.getAttribute('data-assunto') || '';
+      var corpo = this.getAttribute('data-corpo') || '';
+      var el = document.getElementById('gmail-modal-title');
+      if (el) el.textContent = 'E-mail para ' + name;
+      document.getElementById('gmail-para').value = email;
+      document.getElementById('gmail-assunto').value = assunto;
+      document.getElementById('gmail-corpo').value = corpo;
+      document.getElementById('modal-gmail').classList.add('open');
+    });
+  });
+  var abrirBtn = document.getElementById('btn-abrir-gmail');
+  if (abrirBtn) {
+    abrirBtn.addEventListener('click', function() {
+      var para = document.getElementById('gmail-para').value;
+      var s = encodeURIComponent(document.getElementById('gmail-assunto').value);
+      var b = encodeURIComponent(document.getElementById('gmail-corpo').value);
+      window.open('https://mail.google.com/mail/?view=cm&to=' + para + '&su=' + s + '&body=' + b, '_blank');
+      document.getElementById('modal-gmail').classList.remove('open');
+    });
+  }
+  var copyBtn = document.getElementById('btn-copy-tpl');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function() {
+      var txt = document.getElementById('gmail-corpo').value;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() { alert('Template copiado!'); });
+      }
+    });
+  }
+  document.querySelectorAll('[data-close]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = this.getAttribute('data-close');
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) { this.classList.remove('open'); }
+    });
+  });
+});
+</script>
+</body>
+</html>
